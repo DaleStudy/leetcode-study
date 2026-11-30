@@ -21,11 +21,11 @@ const maxDepth = (root: TreeNode | null): number => {
   const DEFAULT_VALUE = 0
   if (!root) return DEFAULT_VALUE
 
-  let queue = [root]
+  const queue = [root]
   let depth = 0
 
   while (!isQueueEmpty(queue)) {
-    let levelSize = queue.length
+    const levelSize = queue.length
 
     for (let i = 0; i < levelSize; i++) {
       const currentNode = queue.shift()
