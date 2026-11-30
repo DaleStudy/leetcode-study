@@ -4,6 +4,17 @@
 공간 복잡도(SC): O(n)
 풀이: BFS와 Queue를 이용해, 수평 방향으로 우선하여 탐색한다. Queue는 발견했지만 탐색되지 않은 노드열이다.
 */
+class TreeNode {
+  val: number
+  left: TreeNode | null
+  right: TreeNode | null
+  constructor(val?: number, left?: TreeNode | null, right?: TreeNode | null) {
+    this.val = val === undefined ? 0 : val
+    this.left = left === undefined ? null : left
+    this.right = right === undefined ? null : right
+  }
+}
+
 const isQueueEmpty = (queue: TreeNode[]) => queue.length === 0
 
 const maxDepth = (root: TreeNode | null): number => {
