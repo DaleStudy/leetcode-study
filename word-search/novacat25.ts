@@ -1,4 +1,85 @@
 /*
+[부록]
+시간 복잡도: O(m * n * 3^l) - m: board의 행, n: board의 열, l: word의 길이
+공간 복잡도: O(l) - l: word의 길이
+풀이 기법: 기존의 Character Matching + Backtracking 풀이에서, wordCount Record를 응용해 더 희소한 Character부터 탐색하도록 개선함. (Pruning)
+풀이 원리: 
+(1) board의 모든 좌표를 순회하며, dfs 탐색을 시작한다.
+(2) dfs 탐색 중, 현재 좌표는 #로 임시로 기록한다. 이는 현재 좌표를 방문한 상태로 표시하기 위함이며, Sentinel Value로 활용되므로 Boundary Check 시에 board[i][j] !== word[idx] 조건을 만족하지 않게 된다.
+(3) idx 값이 word.length와 같아지는 경우에는 탐색하지 않고 바로 true로 반환한다. 이는 path의 길이가 word의 길이와 같아졌음을 의미하며, word와 path가 일치함을 보장한다.(배열 idx는 0부터 시작하므로, index + 1이 word.length와 같아지는 경우에는 path의 길이가 word의 길이와 같아진다.)
+*/
+// const START_INDEX = 0
+// const VISITED_POSITION = "#"
+
+// const reverseWord = (str: string) => str.split("").reverse().join("")
+// const getWordCount = (countRecord: Record<string, number>, alphabet: string) =>
+//   countRecord[alphabet] || 0
+
+// const exist = (board: string[][], word: string): boolean => {
+//   const h = board.length
+//   const w = board[0].length
+
+//   const boardCount: Record<string, number> = {}
+//   for (let i = 0; i < h; i++) {
+//     for (let j = 0; j < w; j++) {
+//       boardCount[board[i][j]] = (boardCount[board[i][j]] || 0) + 1
+//     }
+//   }
+
+//   const wordCount: Record<string, number> = {}
+//   for (const alphabet of word) {
+//     wordCount[alphabet] = (wordCount[alphabet] || 0) + 1
+//     // 비싼 탐색 수행 전 저렴한 연산으로 불가능한 경우를 제거함.
+//     if (wordCount[alphabet] > (boardCount[alphabet] || 0)) {
+//       return false
+//     }
+//   }
+
+//   let searchWord = word
+//   const initialWord = word[0]
+//   const lastWord = word[word.length - 1]
+//   if (
+//     getWordCount(boardCount, initialWord) > getWordCount(boardCount, lastWord)
+//   ) {
+//     searchWord = reverseWord(word)
+//   }
+
+//   const backtrack = (i: number, j: number, idx: number): boolean => {
+//     if (idx === searchWord.length) {
+//       return true
+//     }
+
+//     //Boundary Check
+//     if (i < 0 || i >= h || j < 0 || j >= w || board[i][j] !== searchWord[idx]) {
+//       return false
+//     }
+
+//     const temp = board[i][j]
+//     board[i][j] = VISITED_POSITION
+
+//     const found =
+//       backtrack(i + 1, j, idx + 1) ||
+//       backtrack(i - 1, j, idx + 1) ||
+//       backtrack(i, j + 1, idx + 1) ||
+//       backtrack(i, j - 1, idx + 1)
+
+//     board[i][j] = temp
+
+//     return found
+//   }
+
+//   for (let i = 0; i < h; i++) {
+//     for (let j = 0; j < w; j++) {
+//       if (backtrack(i, j, START_INDEX)) {
+//         return true
+//       }
+//     }
+//   }
+
+//   return false
+// }
+
+/*
 [2차 풀이]
 시간 복잡도: O(m * n * 3^l) - m: board의 행, n: board의 열, l: word의 길이
 공간 복잡도: O(l) - l: word의 길이
