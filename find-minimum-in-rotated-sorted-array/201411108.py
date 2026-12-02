@@ -11,12 +11,8 @@ class Solution:
         target_nums = nums[:]
 
         while True:
-            if len(target_nums) == 2:
-                if target_nums[0] > target_nums[1]:
-                    return target_nums[1]
-                return target_nums[0]
-            if len(target_nums) <= 1:
-                return target_nums[0]
+            if len(target_nums) <= 2:
+                return min(target_nums)
             
             middle_index = math.floor(len(target_nums) / 2)
             middle_value = target_nums[middle_index]
