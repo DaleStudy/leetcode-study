@@ -5,8 +5,10 @@
 */
 /* 풀이 1: Bottom-up */
 const coinChange = (coins: number[], amount: number): number => {
-  const INVALID_ANSWER = -1
-  const dp: number[] = new Array(amount + 1).fill(Infinity) //Invalid Value: Infinity
+  const ANSWER_NOT_FOUND = -1
+  const INVALID_ANSWER_CONDITION = Infinity
+
+  const dp: number[] = new Array(amount + 1).fill(INVALID_ANSWER_CONDITION) //Invalid Value: Infinity
   dp[0] = 0
 
   for (let i = 1; i <= amount; i++) {
@@ -17,7 +19,7 @@ const coinChange = (coins: number[], amount: number): number => {
     }
   }
 
-  return dp[amount] > amount ? INVALID_ANSWER : dp[amount]
+  return dp[amount] > amount ? ANSWER_NOT_FOUND : dp[amount]
 }
 
 /* 풀이 2: Top-Down */
