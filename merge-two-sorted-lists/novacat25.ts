@@ -34,7 +34,7 @@ const mergeTwoLists = (
   const dummyNode = new ListNode(0)
   let tail = dummyNode
 
-  while (list1 !== null && list2 != null) {
+  while (list1 !== null && list2 !== null) {
     if (list1.val <= list2.val) {
       tail.next = list1
       list1 = list1.next
