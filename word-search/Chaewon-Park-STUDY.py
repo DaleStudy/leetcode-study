@@ -1,4 +1,3 @@
-
 #다른 풀이 이어서 고민할 것!
 
 #2번째 (stack으로 DFS)
@@ -9,22 +8,22 @@ class Solution:
         m, n = len(board), len(board[0])
 
         def in_range(x, y):
-            return 0 <= x and x < m and 0 <= y and y < n
+            return 0 <= x < m and 0 <= y < n  # 리뷰 피드백 후 수정 (비교 연산자 이어 쓰기)
 
         for i in range(m):
             for j in range(n):
                 if board[i][j] != word[0]:
                     continue
                 stack = []
-                stack.append((i, j, 0, {(i, j)}))  # (x, y, index, 지금 경로에서 지나온 칸들)
+                stack.append((i, j, 0, {(i, j)}))  # (x, y, word_idx, 지금 경로에서 지나온 칸들)
                 while stack:
-                    x, y, index, path = stack.pop()
-                    if index == len(word) - 1:
+                    x, y, word_idx, path = stack.pop()  # 리뷰 피드백 후 수정 (index -> word_idx, board 좌표 i, j와 구분)
+                    if word_idx == len(word) - 1:
                         return True
                     for k in range(4):
                         nx, ny = x + dxs[k], y + dys[k]
-                        if in_range(nx, ny) and (nx, ny) not in path and board[nx][ny] == word[index + 1]:
-                            stack.append((nx, ny, index + 1, path | {(nx, ny)}))  # 갈림길마다 새 집합
+                        if in_range(nx, ny) and (nx, ny) not in path and board[nx][ny] == word[word_idx + 1]:
+                            stack.append((nx, ny, word_idx + 1, path | {(nx, ny)}))  # 갈림길마다 새 집합
         return False
 
 
