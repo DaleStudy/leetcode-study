@@ -3,15 +3,16 @@
 # Time: O(log n), Space: O(1)
 class Solution:
     def findMin(self, nums: list[int]) -> int:
-        left, right = 0, len(nums)-1
-        while left<right:
-            mid=(left+right)//2
-            if nums[mid]>nums[right]:
-                left=mid+1
+        left, right = 0, len(nums) - 1
+        while left < right:
+            if nums[left] < nums[right]:  # 리뷰 피드백 후 수정 (구간이 이미 정렬돼 있으면 최솟값이 첫번째 원소이므로 즉시 반환)
+                return nums[left]
+            mid = (left + right) // 2
+            if nums[mid] > nums[right]:
+                left = mid + 1
             else:
-                right=mid
+                right = mid
         return nums[left]
-
 
 # 풀이2) 투 포인터 방식 - right는 마지막 값에 고정하고 left만 이동
 # 마지막 값보다 작아지는 첫 위치 = rotate지점 = 최솟값
