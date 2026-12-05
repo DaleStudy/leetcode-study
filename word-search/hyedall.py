@@ -10,8 +10,7 @@ class Solution:
         n, m = len(board[0]), len(board)
 
         # 상, 하, 좌, 우
-        xx = [0, 0, -1, 1]
-        xy = [-1, 1, 0, 0]
+        directions = [(0, -1), (0, 1), (-1, 0), (1, 0)]
 
         stack = []
 
@@ -27,9 +26,9 @@ class Solution:
             if index == len(word) - 1:
                 return True
 
-            for i in range(4):
-                nx = x + xx[i]
-                ny = y + xy[i]
+            for dx, dy in directions:
+                nx = x + dx
+                ny = y + dy
 
                 if (0 <= nx < n) and (0 <= ny < m):
                     if (nx, ny) not in visited:
