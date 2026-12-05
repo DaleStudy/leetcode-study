@@ -89,7 +89,6 @@
 (2) dfs 탐색 중, 현재 좌표는 #로 임시로 기록한다. 이는 현재 좌표를 방문한 상태로 표시하기 위함이며, Sentinel Value로 활용되므로 Boundary Check 시에 board[i][j] !== word[idx] 조건을 만족하지 않게 된다.
 (3) idx 값이 word.length와 같아지는 경우에는 탐색하지 않고 바로 true로 반환한다. 이는 path의 길이가 word의 길이와 같아졌음을 의미하며, word와 path가 일치함을 보장한다.(배열 idx는 0부터 시작하므로, index + 1이 word.length와 같아지는 경우에는 path의 길이가 word의 길이와 같아진다.)
 */
-const START_INDEX = 0
 const VISITED_POSITION = "#"
 
 const exist = (board: string[][], word: string): boolean => {
@@ -126,7 +125,7 @@ const exist = (board: string[][], word: string): boolean => {
 
   for (let i = 0; i < h; i++) {
     for (let j = 0; j < w; j++) {
-      if (backtrack(i, j, START_INDEX)) {
+      if (backtrack(i, j, 0)) {
         return true
       }
     }

@@ -5,7 +5,6 @@
 */
 /* 풀이 1: Bottom-up */
 const coinChange = (coins: number[], amount: number): number => {
-  const ANSWER_NOT_FOUND = -1
   const INVALID_ANSWER_CONDITION = Infinity
 
   const dp: number[] = new Array(amount + 1).fill(INVALID_ANSWER_CONDITION) //Invalid Value: Infinity
@@ -19,7 +18,7 @@ const coinChange = (coins: number[], amount: number): number => {
     }
   }
 
-  return dp[amount] > amount ? ANSWER_NOT_FOUND : dp[amount]
+  return dp[amount] > amount ? -1 : dp[amount]
 }
 
 /* 풀이 2: Top-Down */
