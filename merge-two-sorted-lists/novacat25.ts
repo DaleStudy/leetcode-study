@@ -45,10 +45,9 @@ const mergeTwoLists = (
     tail = tail.next
   }
 
-  tail.next = list1 !== null ? list1 : list2
-  const answerNode = dummyNode.next
+  tail.next = list1 ?? list2
 
-  return answerNode
+  return dummyNode.next
 }
 
 /*
