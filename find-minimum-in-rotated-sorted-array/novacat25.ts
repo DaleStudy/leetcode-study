@@ -18,6 +18,8 @@ const findMin = (nums: number[]): number => {
   let left = 0
   let right = nums.length - 1
 
+  if (nums[left] < nums[right]) return nums[left]
+
   while (left < right) {
     const mid = Math.floor(left + (right - left) / 2)
     if (nums[mid] > nums[right]) {
