@@ -22,7 +22,7 @@ const groupAnagrams = (strs: string[]): string[][] => {
 
     const keyPairs: string[] = []
 
-    // 순차적으로 정렬하기에 key가 겹칠 일이 없다.
+    // 순차적으로 정렬하기에 key 값이 일관성을 가지게 된다. 예: "a:2,b:1,c:3"
     for (let i = 0; i < 26; i++) {
       if (charCount[i] > 0) {
         const char = String.fromCharCode(formatCodeIndex(i))
