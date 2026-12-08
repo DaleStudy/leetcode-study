@@ -14,14 +14,10 @@ const maxProfit = (prices: number[]): number => {
 
   for (let i = 1; i < prices.length; i++) {
     const current = prices[i]
-    if (minPrice > current) {
-      minPrice = current
-    } else {
-      const currentProfit = current - minPrice
-      if (currentProfit > maxProfit) {
-        maxProfit = currentProfit
-      }
-    }
+    minPrice = Math.min(minPrice, current)
+
+    const currentProfit = current - minPrice
+    maxProfit = Math.max(currentProfit, maxProfit)
   }
 
   return maxProfit
