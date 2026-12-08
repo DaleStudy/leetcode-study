@@ -31,13 +31,9 @@ const groupAnagrams = (strs: string[]): string[][] => {
     }
     const key = keyPairs.join(",") // Key를 문자열로 변환하여 Map에 저장. 예: "a:2,b:1,c:3"
 
-    if (!anagramMap.has(key)) {
-      anagramMap.set(key, [])
-    }
-
-    // TypeScript의 Map은 Key가 존재하지 않을 경우 undefined를 반환하므로, ! 연산자를 사용하여 null이 아님을 보장하고 push를 수행한다.
-    // if(!anagramMap.has(key))의 경우 TS로 타입 가드가 작동하지 않아, anagramMap.get(key)!.push(word)로 작성함.
-    anagramMap.get(key)!.push(word)
+    // Map의 Reference 를 활용하여, Key가 존재하면 해당 배열에 push, 존재하지 않으면 새 배열을 생성하여 Map에 set. not-null assertion operator(!)를 쓰지 않고, 삼항 연산자를 활용하여 안전하게 처리한다.
+    const anagramGroup = anagramMap.get(key)
+    anagramGroup ? anagramGroup.push(word) : anagramMap.set(key, [word])
   }
 
   const answerArr: string[][] = Array.from(anagramMap.values())
