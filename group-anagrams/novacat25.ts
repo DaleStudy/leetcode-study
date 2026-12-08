@@ -8,6 +8,7 @@
 const BASE_CHAR_CODE = "a".charCodeAt(0)
 
 const getCodeIndex = (code: number) => code - BASE_CHAR_CODE
+const formatCodeIndex = (code: number) => code + BASE_CHAR_CODE
 
 const groupAnagrams = (strs: string[]): string[][] => {
   const anagramMap = new Map<string, string[]>()
@@ -20,9 +21,11 @@ const groupAnagrams = (strs: string[]): string[][] => {
     }
 
     const keyPairs: string[] = []
+
+    // 순차적으로 정렬하기에 key가 겹칠 일이 없다.
     for (let i = 0; i < 26; i++) {
       if (charCount[i] > 0) {
-        const char = String.fromCharCode(i + BASE_CHAR_CODE)
+        const char = String.fromCharCode(formatCodeIndex(i))
         keyPairs.push(`${char}:${charCount[i]}`)
       }
     }
