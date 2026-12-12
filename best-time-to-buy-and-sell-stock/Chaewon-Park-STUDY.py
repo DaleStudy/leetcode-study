@@ -1,16 +1,30 @@
-# 풀이2) 굳이 dp라는 list를 하나더 copy해서 만들 필요성 없음, 최저가(min_val)와 profit 두 변수만 생성해도 충분!
-# Time: O(n), Space: O(1) <공간 복잡도를 줄임>
+# 풀이3) Kadane - 전날과의 가격 차를 이어 더한 구간 합의 최댓값 = 최대 이익 (합이 음수가 되면 rest해서 0부터 시작)
+# Time: O(n), Space: O(1)
 class Solution:
     def maxProfit(self, prices: list[int]) -> int:
-        #문제 풀이 핵심 아이디어
-        # 전역 변수로 profit을 하나 설정하고 max로 갱신, profit=0으로 시작해서 음수가 될 수 없음
         m=len(prices)
-        min_val=prices[0]
-        profit=0
+        max_val=0
+        curr=0
         for i in range(1,m):
-            min_val=min(min_val,prices[i])
-            profit=max(profit,prices[i]-min_val)
-        return profit
+            diff=prices[i]-prices[i-1]
+            curr=max(0,curr+diff)
+            max_val=max(max_val,curr)
+        return max_val
+
+
+# 풀이2) 굳이 dp라는 list를 하나더 copy해서 만들 필요성 없음, 최저가(min_val)와 profit 두 변수만 생성해도 충분!
+# Time: O(n), Space: O(1) <공간 복잡도를 줄임>
+# class Solution:
+#     def maxProfit(self, prices: list[int]) -> int:
+#         #문제 풀이 핵심 아이디어
+#         # 전역 변수로 profit을 하나 설정하고 max로 갱신, profit=0으로 시작해서 음수가 될 수 없음
+#         m=len(prices)
+#         min_val=prices[0]
+#         profit=0
+#         for i in range(1,m):
+#             min_val=min(min_val,prices[i])
+#             profit=max(profit,prices[i]-min_val)
+#         return profit
 
 
 
