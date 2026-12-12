@@ -1,13 +1,14 @@
 class Solution:
+    # Time: O(n) | Space: O(1)
     def maxProfit(self, prices: list[int]) -> int:
-        minPrice = prices[0]
-        maxPrice = 0
+        min_price = prices[0]
+        max_price = 0
 
         for price in prices:
-            if price < minPrice:
-                minPrice = price
+            if price < min_price:
+                min_price = price
             else:
-                maxPrice = max(maxPrice, price - minPrice)
+                max_price = max(max_price, price - min_price)
         
-        return maxPrice
+        return max_price
 
