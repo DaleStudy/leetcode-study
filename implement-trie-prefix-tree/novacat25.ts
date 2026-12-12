@@ -28,24 +28,24 @@ class Trie {
     node.isWord = true
   }
 
-  search(word: string): boolean {
+  private findNode(word: string): Trie | null {
     let node: Trie = this
     for (const c of word) {
-      if (!node.children[c]) return false
+      if (!node.children[c]) return null
       node = node.children[c]
     }
 
-    return node.isWord
+    return node
+  }
+
+  search(word: string): boolean {
+    const node = this.findNode(word)
+    return node?.isWord ?? false
   }
 
   startsWith(prefix: string): boolean {
-    let node: Trie = this
-    for (const c of prefix) {
-      if (!node.children[c]) return false
-      node = node.children[c]
-    }
-
-    return true
+    const node = this.findNode(prefix)
+    return node !== null
   }
 }
 
