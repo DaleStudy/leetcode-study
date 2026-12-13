@@ -32,16 +32,13 @@ class Solution {
 
     while (i < str.length) {
       // ① 길이 정보 탐색
-      const wordLength = parseInt(str.substring(i, i + Solution.HEADER_LENGTH))
+      const wordStartIndex = i + Solution.HEADER_LENGTH
+      const wordLength = parseInt(str.substring(i, wordStartIndex))
+      const wordEndIndex = wordStartIndex + wordLength
 
       // ② 원본 문자열 추출 후 idx 최신화
-      arr.push(
-        str.slice(
-          i + Solution.HEADER_LENGTH,
-          i + Solution.HEADER_LENGTH + wordLength,
-        ),
-      )
-      i += Solution.HEADER_LENGTH + wordLength
+      arr.push(str.slice(wordStartIndex, wordEndIndex))
+      i = wordEndIndex
     }
 
     return arr
