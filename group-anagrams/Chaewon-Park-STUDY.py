@@ -9,8 +9,8 @@ class Solution:
         vocab=defaultdict(list)
         for elem in strs:
             count_letter=[0]*26
-            for _ in elem:
-                count_letter[ord(_)-ord('a')]+=1
+            for ch in elem:  # 리뷰 반영: 실제로 쓰는 변수라 _ 대신 ch
+                count_letter[ord(ch)-ord('a')]+=1
             vocab[tuple(count_letter)].append(elem)
         return list(vocab.values())
         
