@@ -29,6 +29,10 @@ class Solution:
                     if character != ']':
                         stack.append(item)
                         stack.append(character)
+                case _:
+                    stack.append(item)
+                    stack.append(character)
+            
             
         return len(stack) == 0
 
