@@ -9,7 +9,7 @@
 const maxArea = (height: number[]): number => {
   let startIdx = 0
   let endIdx = height.length - 1
-  let maxArea = 0
+  let maxWaterArea = 0
 
   while (startIdx < endIdx) {
     const width = endIdx - startIdx
@@ -18,7 +18,7 @@ const maxArea = (height: number[]): number => {
 
     const h = Math.min(startHeight, endHeight)
     const calculatedArea = width * h
-    maxArea = Math.max(maxArea, calculatedArea)
+    maxWaterArea = Math.max(maxWaterArea, calculatedArea)
 
     if (startHeight < endHeight) {
       startIdx++
@@ -27,5 +27,5 @@ const maxArea = (height: number[]): number => {
     }
   }
 
-  return maxArea
+  return maxWaterArea
 }
