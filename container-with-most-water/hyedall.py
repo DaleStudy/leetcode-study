@@ -10,7 +10,7 @@ class Solution:
         max_area = 0
         left, right = 0, len(height) - 1
 
-        while left <= right:
+        while left < right:
             area = (right - left) * min(height[left], height[right])
             max_area = max(max_area, area)
 
