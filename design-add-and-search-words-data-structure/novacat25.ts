@@ -6,21 +6,21 @@
 피드백 및 주의점: 와일드카드 처리 시 모든 자식 노드를 탐색해야 하므로, 시간 복잡도가 증가할 수 있음. 따라서 입력되는 단어의 길이와 Trie의 깊이를 고려하여 효율적인 탐색이 필요함.
 (와일드카드만 없다면 hash를 통한 구현이 이상적이지만, 와일드카드가 존재하므로 Trie & DFS를 이용한 구현이 필요함.)
 */
+
+const LOWCASE_ALPHABET_COUNT = 26
+const LOWCASE_A_CODE = 97
+const WILDCARD = "."
 class WordDictionary {
   private children: (WordDictionary | null)[]
   private isEndOfWord: boolean
 
-  private LOWCASE_ALPHABET_COUNT = 26
-  private LOWCASE_A_CODE = 97
-  private WILDCARD = "."
-
   constructor() {
-    this.children = new Array(this.LOWCASE_ALPHABET_COUNT).fill(null)
+    this.children = new Array(LOWCASE_ALPHABET_COUNT).fill(null)
     this.isEndOfWord = false
   }
 
   private getCharIndex(c: string): number {
-    return c.charCodeAt(0) - this.LOWCASE_A_CODE
+    return c.charCodeAt(0) - LOWCASE_A_CODE
   }
 
   addWord(word: string): void {
@@ -44,7 +44,7 @@ class WordDictionary {
     const c = word[idx]
 
     // Wildcard 처리: '.'는 모든 알파벳과 매칭될 수 있으므로, 해당 위치에서 모든 자식 노드를 탐색함.
-    if (c === this.WILDCARD) {
+    if (c === WILDCARD) {
       for (const child of node.children) {
         if (child && this.dfsSearch(child, word, idx + 1)) return true
       }
