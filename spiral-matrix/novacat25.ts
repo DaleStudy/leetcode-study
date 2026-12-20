@@ -15,9 +15,9 @@ const spiralOrder = (matrix: number[][]): number[] => {
 
   // Boundary: 어디까지 움직일 수 있나?
   let top = 0,
-    bottom = matrix.length - 1
+    bottom = m - 1
   let left = 0,
-    right = matrix[0].length - 1
+    right = n - 1
 
   // 현재 위치는?
   let row = 0,
@@ -28,14 +28,16 @@ const spiralOrder = (matrix: number[][]): number[] => {
   const dr = [0, 1, 0, -1]
   const dc = [1, 0, -1, 0]
 
+  // Boundary Update를 수행하는 메소드. callback 함수를 배열로 선언함.
+  const updateBoundary = [
+    () => top++,
+    () => right--,
+    () => bottom--,
+    () => left++,
+  ]
+
   for (let i = 0; i < m * n; i++) {
     const boundaries = [right, bottom, left, top]
-    const updateBoundary = [
-      () => top++,
-      () => right--,
-      () => bottom--,
-      () => left++,
-    ]
 
     result.push(matrix[row][col])
     const currentDir = dir % 2 === 0 ? col : row
