@@ -10,42 +10,65 @@ while문은 전체 탐색 영역의 존재 여부를 확인하고, 마지막 두
 const spiralOrder = (matrix: number[][]): number[] => {
   const result: number[] = []
 
+  const m = matrix.length
+  const n = matrix[0].length
+
+  // Boundary: 어디까지 움직일 수 있나?
   let top = 0,
     bottom = matrix.length - 1
   let left = 0,
     right = matrix[0].length - 1
 
-  // 해당 Matrix에서 순회할 수 있는 영역이 남아 있나?를 while문으로 체크함.
-  while (top <= bottom && left <= right) {
-    // top 변에서 시작하여 →
-    for (let col = left; col <= right; col++) {
-      result.push(matrix[top][col])
-    }
-    top++
+  // 현재 위치는?
+  let row = 0,
+    col = 0
 
-    // right 변에서 시작하여 ↓
-    for (let row = top; row <= bottom; row++) {
-      result.push(matrix[row][right])
-    }
-    right--
+  // Direction: 어디로 움직여야 하나?
+  let dir = 0
+  const dr = [0, 1, 0, -1]
+  const dc = [1, 0, -1, 0]
 
-    // bottom 변에서 시작하여 ←. Boundary가 두 개의 for문에 의해 축소되었고, 역순 탐색이라 for문만으로는 조건을 완전히 잡을 수 없다.
-    // 다음 순회 대상인 행 또는 열이 여전히 존재하는지 확인하는 안전장치로서도 작동함.
-    if (top <= bottom) {
-      for (let col = right; col >= left; col--) {
-        result.push(matrix[bottom][col])
-      }
-      bottom--
+  for (let i = 0; i < m * n; i++) {
+    let directionTurn = false
+    const boundaries = [right, bottom, left, top]
+    result.push(matrix[row][col])
+
+    // STEP 1. 현재 방향의 Boundary에 도달했는지 확인
+    switch (dir) {
+      case 0:
+        if (col === boundaries[0]) {
+          top++
+          directionTurn = true
+        }
+        break
+      case 1:
+        if (row === boundaries[1]) {
+          right--
+          directionTurn = true
+        }
+        break
+      case 2:
+        if (col === boundaries[2]) {
+          bottom--
+          directionTurn = true
+        }
+        break
+      default:
+        if (row === boundaries[3]) {
+          left++
+          directionTurn = true
+        }
+        break
     }
 
-    // left 변에서 시작하여 ↑. Boundary가 두 개의 for문에 의해 축소되었고, 역순 탐색이라 for문만으로는 조건을 완전히 잡을 수 없다.
-    // 다음 순회 대상인 행 또는 열이 여전히 존재하는지 확인하는 안전장치로서도 작동함.
-    if (left <= right) {
-      for (let row = bottom; row >= top; row--) {
-        result.push(matrix[row][left])
-      }
-      left++
+    // STEP 2. 도달했다면 Boundary 축소 및 방향 전환
+    if (directionTurn) {
+      dir = (dir + 1) % 4
     }
+
+    // STEP 3. 다음 위치로 이동
+    row += dr[dir]
+    col += dc[dir]
   }
 
   return result
