@@ -10,9 +10,11 @@ class Solution:
         stk = []
         for c in s:
             if c in parentheses:
-                if stk and parentheses[c] == stk[-1]:
-                    stk.pop()
-                else:
+                # if stk and parentheses[c] == stk[-1]:
+                #     stk.pop()
+                # else:
+                #     return False
+                if not stk or stk.pop() != parentheses[c]:
                     return False
             else:
                 stk.append(c)
