@@ -30,34 +30,20 @@ const spiralOrder = (matrix: number[][]): number[] => {
 
   for (let i = 0; i < m * n; i++) {
     const boundaries = [right, bottom, left, top]
+    const updateBoundary = [
+      () => top++,
+      () => right--,
+      () => bottom--,
+      () => left++,
+    ]
+
     result.push(matrix[row][col])
+    const currentDir = dir % 2 === 0 ? col : row
 
     // STEP 1. 현재 방향의 Boundary에 도달했는지 확인 후 도달했다면 Boundary를 줄이고 방향을 바꿈.
-    switch (dir) {
-      case 0:
-        if (col === boundaries[0]) {
-          top++
-          dir = (dir + 1) % 4
-        }
-        break
-      case 1:
-        if (row === boundaries[1]) {
-          right--
-          dir = (dir + 1) % 4
-        }
-        break
-      case 2:
-        if (col === boundaries[2]) {
-          bottom--
-          dir = (dir + 1) % 4
-        }
-        break
-      default:
-        if (row === boundaries[3]) {
-          left++
-          dir = (dir + 1) % 4
-        }
-        break
+    if (currentDir === boundaries[dir]) {
+      updateBoundary[dir]() // Boundary Shrinking
+      dir = (dir + 1) % 4 // Direction Change
     }
 
     // STEP 2. 다음 위치로 이동
