@@ -10,6 +10,7 @@
 const LOWCASE_ALPHABET_COUNT = 26
 const LOWCASE_A_CODE = 97
 const WILDCARD = "."
+
 class WordDictionary {
   private children: (WordDictionary | null)[]
   private isEndOfWord: boolean
@@ -45,10 +46,9 @@ class WordDictionary {
 
     // Wildcard 처리: '.'는 모든 알파벳과 매칭될 수 있으므로, 해당 위치에서 모든 자식 노드를 탐색함.
     if (c === WILDCARD) {
-      for (const child of node.children) {
-        if (child && this.dfsSearch(child, word, idx + 1)) return true
-      }
-      return false
+      node.children.some(
+        (child) => child && this.dfsSearch(child, word, idx + 1),
+      )
     }
 
     // 일반 알파벳 처리: 해당 알파벳에 대한 자식 노드가 존재하면 재귀적으로 탐색함.
