@@ -5,17 +5,17 @@
 class Solution:
     def maxArea(self, height: list[int]) -> int:
         left, right = 0, len(height) - 1
-        acc = -1
+        max_area = -1
 
         while left < right:
             left_val = height[left]
             right_val = height[right]
-            acc = max(acc, min(left_val, right_val) * (right - left))
+            max_area = max(max_area, min(left_val, right_val) * (right - left))
 
             if left_val < right_val:
                 left += 1
             else:
                 right -= 1
-        
-        return acc
+
+        return max_area
 

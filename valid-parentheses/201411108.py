@@ -11,9 +11,6 @@ pairs = {
 
 class Solution:
     def isValid(self, s: str) -> bool:
-        if len(s) == 1:
-            return False
-
         stack = []
 
         for character in s:
