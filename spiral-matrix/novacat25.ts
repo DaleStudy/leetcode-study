@@ -29,44 +29,38 @@ const spiralOrder = (matrix: number[][]): number[] => {
   const dc = [1, 0, -1, 0]
 
   for (let i = 0; i < m * n; i++) {
-    let directionTurn = false
     const boundaries = [right, bottom, left, top]
     result.push(matrix[row][col])
 
-    // STEP 1. 현재 방향의 Boundary에 도달했는지 확인
+    // STEP 1. 현재 방향의 Boundary에 도달했는지 확인 후 도달했다면 Boundary를 줄이고 방향을 바꿈.
     switch (dir) {
       case 0:
         if (col === boundaries[0]) {
           top++
-          directionTurn = true
+          dir = (dir + 1) % 4
         }
         break
       case 1:
         if (row === boundaries[1]) {
           right--
-          directionTurn = true
+          dir = (dir + 1) % 4
         }
         break
       case 2:
         if (col === boundaries[2]) {
           bottom--
-          directionTurn = true
+          dir = (dir + 1) % 4
         }
         break
       default:
         if (row === boundaries[3]) {
           left++
-          directionTurn = true
+          dir = (dir + 1) % 4
         }
         break
     }
 
-    // STEP 2. 도달했다면 Boundary 축소 및 방향 전환
-    if (directionTurn) {
-      dir = (dir + 1) % 4
-    }
-
-    // STEP 3. 다음 위치로 이동
+    // STEP 2. 다음 위치로 이동
     row += dr[dir]
     col += dc[dir]
   }
