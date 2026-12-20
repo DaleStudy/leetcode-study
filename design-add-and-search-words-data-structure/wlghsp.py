@@ -48,10 +48,11 @@ class WordDictionary:
             
             if char == '.':
                 # 가능한 모든 자식 노드들을 반복문으로 순회
-                for child in node.children.values():
-                    if dfs(child, index + 1):
-                        return True
-                return False
+                # for child in node.children.values():
+                #     if dfs(child, index + 1):
+                #         return True
+                # return False
+                return any(dfs(child, index + 1) for child in node.children.values())
             else:
                 if char not in node.children:
                     return False
