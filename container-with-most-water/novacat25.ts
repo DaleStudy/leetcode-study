@@ -7,23 +7,23 @@
 피드백 및 주의점: Largest Rectangular Area in a Histogram 문제와 달리, 이 문제는 Monotonic Stack 기법을 사용하지 않고 Two Pointer 기법으로 해결할 수 있음. 또한, 포인터를 이동시키는 조건을 잘 이해하고 구현해야 함.
 */
 const maxArea = (height: number[]): number => {
-  let startIdx = 0
-  let endIdx = height.length - 1
+  let lp = 0
+  let rp = height.length - 1
   let maxWaterArea = 0
 
-  while (startIdx < endIdx) {
-    const width = endIdx - startIdx
-    const startHeight = height[startIdx]
-    const endHeight = height[endIdx]
+  while (lp < rp) {
+    const width = rp - lp
+    const startHeight = height[lp]
+    const endHeight = height[rp]
 
     const h = Math.min(startHeight, endHeight)
     const calculatedArea = width * h
     maxWaterArea = Math.max(maxWaterArea, calculatedArea)
 
     if (startHeight < endHeight) {
-      startIdx++
+      lp++
     } else {
-      endIdx--
+      rp--
     }
   }
 
