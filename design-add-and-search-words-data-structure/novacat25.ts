@@ -46,7 +46,7 @@ class WordDictionary {
 
     // Wildcard 처리: '.'는 모든 알파벳과 매칭될 수 있으므로, 해당 위치에서 모든 자식 노드를 탐색함.
     if (c === WILDCARD) {
-      node.children.some(
+      return node.children.some(
         (child) => child && this.dfsSearch(child, word, idx + 1),
       )
     }
