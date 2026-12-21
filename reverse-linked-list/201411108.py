@@ -1,5 +1,7 @@
 # TC: O(n), head의 수만큼 순회 
-# SC: O(n), head의 공간만큼 보유
+# SC: O(1), 3개의 포인터를 활용하기 때문에 O(1)
+# 풀이
+# - 1. 이전, 현재, 다음 노드를 활용하여 링크드리스트 뒤집기
 # Definition for singly-linked list.
 # class ListNode:
 #     def __init__(self, val=0, next=None):
