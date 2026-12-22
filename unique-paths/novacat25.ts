@@ -1,0 +1,22 @@
+/*
+시간 복잡도: O(m * n)
+공간 복잡도: O(m * n)
+풀이 기법: Dynamic Programming 기법을 이용하여, 각 위치에서 도달할 수 있는 경로의 수를 계산하는 방식으로 문제를 해결함.
+원리: 점화식 dp[i][j] = dp[i-1][j] + dp[i][j-1]을 이용하여, 각 위치에서 도달할 수 있는 경로의 수를 계산함.
+피드백 및 주의점: 일단은 가장 익숙한 방식인 2차원 배열을 이용한 DP로 구현했지만, 공간 복잡도를 더 줄일 수 있는 방법이 있으므로 추가 과제를 통해 개선할 수 있음.
+추가 과제:
+- (1) DP를 이용하고서도 공간 복잡도를 O(n)으로 줄일 수 있는 방법이 존재함. (2차원 배열 대신 1차원 배열을 이용하여 계산 가능)
+- (2) 수학적 접근을 통해 조합론을 이용하여 계산할 수도 있음. (총 이동 횟수 중에서 오른쪽으로 이동하는 횟수를 선택하는 방식). 이 경우 공간 복잡도는 O(1)로 줄일 수 있음.
+*/
+const uniquePaths = (m: number, n: number): number => {
+  const dp: number[][] = Array.from({ length: m }, () => new Array(n).fill(1))
+
+  for (let i = 1; i < m; i++) {
+    for (let j = 1; j < n; j++) {
+      dp[i][j] = dp[i - 1][j] + dp[i][j - 1]
+    }
+  }
+
+  const calculatedAnswer = dp[m - 1][n - 1]
+  return calculatedAnswer
+}
