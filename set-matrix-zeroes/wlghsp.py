@@ -8,17 +8,17 @@ SC: O(M + N) - 최대 M개의 행 번호와 N개의 열 번호 저장
 class Solution:
     def setZeroes_o_m_n(self, matrix: list[list[int]]) -> None:
         # SC: O(M  + N) 풀이
-        zero_rows = set()
-        zero_cols = set()
-        
         m, n = len(matrix), len(matrix[0])
+
+        zero_rows = [False] * m
+        zero_cols = [False] * n
         for i in range(m):
             for j in range(n):
                 if matrix[i][j] == 0:
-                    zero_rows.add(i)
-                    zero_cols.add(j)
+                    zero_rows[i] = True
+                    zero_cols[j] = True
 
         for i in range(m):
             for j in range(n):
-                if i in zero_rows or j in zero_cols:
+                if zero_rows[i] or zero_cols[j]:
                     matrix[i][j] = 0
