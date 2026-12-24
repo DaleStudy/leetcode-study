@@ -6,9 +6,7 @@
 원리: 
 - 2차원 배열을 순회하면서, 땅을 발견하면 BFS를 이용하여 해당 섬의 모든 땅을 방문하고, 방문한 땅을 물로 바꾸어 중복 방문을 방지함. 최종적으로 섬의 개수를 반환함.
 */
-const WATER_AREA = "0"
 const VISITED = "0"
-
 const GROUND_AREA = "1"
 
 const numIslands = (grid: string[][]): number => {
