@@ -43,32 +43,33 @@ SC: O(MN)
 """
 class Solution:
     def uniquePaths(self, m: int, n: int) -> int:
-        dp = [[0] * n for _ in range(m)]
-        for i in range(m):
-            dp[i][n - 1] = 1
-        for i in range(n):
-            dp[m - 1][i] = 1
+        # 1로 초기화하여 1로 초기화하는 for문 2개 제거
+        dp = [[1] * n for _ in range(m)]
+
         for x in range(m - 2, -1, -1):
             for y in range(n - 2, -1, -1):
                 dp[x][y] = dp[x + 1][y] + dp[x][y + 1]
+
         return dp[0][0]
 
 
     def uniquePaths_topdown(self, m: int, n: int) -> int:
-        dp = [[-1] * n for _ in range(m)]
+        dp = [[None] * n for _ in range(m)]
+
+        def in_range(x, y):
+            return 0 <= x < m and 0 <= y < n
 
         def dfs(x, y):
+            if not in_range(x, y):
+                return 0
+            
             if x == m - 1 and y == n - 1:
                 return 1
-            if dp[x][y] != -1:
+            
+            if dp[x][y] is not None:
                 return dp[x][y]
 
-            dp[x][y] = 0
-
-            if x + 1 < m:
-                dp[x][y] += dfs(x + 1, y)
-            if y + 1 < n:
-                dp[x][y] += dfs(x, y + 1)
+            dp[x][y] = dfs(x + 1, y) + dfs(x, y + 1)
 
             return dp[x][y]
 
