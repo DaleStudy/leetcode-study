@@ -14,11 +14,10 @@ const lengthOfLongestSubstring = (s: string): number => {
 
   for (let rp = 0; rp < n; rp++) {
     const c = s[rp]
-    if (slidedWindowMap.has(c)) {
-      const cIdx = slidedWindowMap.get(c)
-      if (cIdx !== undefined && cIdx >= lp) {
-        lp = cIdx + 1
-      }
+    const cIdx = slidedWindowMap.get(c)
+
+    if (cIdx !== undefined && cIdx >= lp) {
+      lp = cIdx + 1
     }
 
     slidedWindowMap.set(c, rp)
