@@ -8,57 +8,51 @@
 */
 const VISITED = "0"
 const GROUND_AREA = "1"
+const directions = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+]
 
 const numIslands = (grid: string[][]): number => {
   const m = grid.length
   const n = grid[0].length
   let count = 0
 
+  const bfs = (row: number, col: number): void => {
+    const visitQueue: [number, number][] = [[row, col]]
+    grid[row][col] = VISITED
+
+    while (visitQueue.length > 0) {
+      const [r, c] = visitQueue.shift()!
+      for (const [dr, dc] of directions) {
+        const newRow = r + dr
+        const newCol = c + dc
+
+        if (
+          newRow >= 0 &&
+          newRow < m &&
+          newCol >= 0 &&
+          newCol < n &&
+          grid[newRow][newCol] === GROUND_AREA
+        ) {
+          grid[newRow][newCol] = VISITED
+          visitQueue.push([newRow, newCol])
+        }
+      }
+    }
+  }
+
   for (let i = 0; i < m; i++) {
     for (let j = 0; j < n; j++) {
       if (grid[i][j] === GROUND_AREA) {
         count++
-        bfs(grid, i, j, m, n)
+        bfs(i, j)
       }
     }
   }
   return count
-}
-
-const bfs = (
-  grid: string[][],
-  row: number,
-  col: number,
-  m: number,
-  n: number,
-): void => {
-  const visitQueue: [number, number][] = [[row, col]]
-  grid[row][col] = VISITED
-  const directions = [
-    [1, 0],
-    [-1, 0],
-    [0, 1],
-    [0, -1],
-  ]
-
-  while (visitQueue.length > 0) {
-    const [r, c] = visitQueue.shift()!
-    for (const [dr, dc] of directions) {
-      const newRow = r + dr
-      const newCol = c + dc
-
-      if (
-        newRow >= 0 &&
-        newRow < m &&
-        newCol >= 0 &&
-        newCol < n &&
-        grid[newRow][newCol] === GROUND_AREA
-      ) {
-        grid[newRow][newCol] = VISITED
-        visitQueue.push([newRow, newCol])
-      }
-    }
-  }
 }
 
 /*
