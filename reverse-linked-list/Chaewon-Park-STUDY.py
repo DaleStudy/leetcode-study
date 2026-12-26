@@ -6,18 +6,18 @@
 
 # 풀이3) 반복 - 앞에서부터 순회하며 각 노드의 next를 이전 노드로 돌림
 # next를 바꾸면 다음 노드로 가는 링크가 끊기므로 nxt에 미리 저장
-# 순회가 끝나면 front가 원래 마지막 노드 = 새 head
+# 순회가 끝나면 prev가 원래 마지막 노드 = 새 head
 # Time: O(n), Space: O(1)
 class Solution:
     def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:
-        front = None                # 원래 head는 뒤집으면 tail이 되므로 None을 가리켜야 함
+        prev = None                 # 원래 head는 뒤집으면 tail이 되므로 None을 가리켜야 함
         node = head
         while node:
             nxt = node.next
-            node.next = front
-            front = node
+            node.next = prev
+            prev = node
             node = nxt
-        return front
+        return prev
 
 
 # 풀이2) 리스트 - 값을 리스트에 모은 뒤 뒤에서부터 꺼내 기존 노드의 val을 덮어씀
@@ -25,15 +25,15 @@ class Solution:
 # Time: O(n), Space: O(n) - store
 # class Solution:
 #     def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:
-#         store=[]
-#         node=head
+#         store = []
+#         node = head
 #         while node:
 #             store.append(node.val)
-#             node=node.next
-#         node=head
+#             node = node.next
+#         node = head
 #         while node:
-#             node.val=store.pop()
-#             node=node.next
+#             node.val = store.pop()
+#             node = node.next
 #         return head
 
 
