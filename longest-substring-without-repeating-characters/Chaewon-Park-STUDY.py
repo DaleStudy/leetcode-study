@@ -1,5 +1,6 @@
-# 풀이2) 슬라이딩 윈도우 - [left, right] 구간을 중복 없이 유지하며 right를 한 칸씩 확장
-# s[right]가 이미 나온 글자일 때
+# 풀이2) 슬라이딩 윈도우 - [left, i] 구간을 중복 없이 유지하며 i를 한 칸씩 확장
+# right 대신 i로 변경
+# char가 이미 나온 글자일 때
 #   구간 안: left를 (중복된 글자의 마지막 위치 + 1)로 옮기기
 #   구간 밖: left 그대로
 # Time: O(n), Space: O(k) - k: 등장하는 글자 종류 수
@@ -7,17 +8,17 @@ class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
         left = 0
         max_length = 0
-        store = {}              # key: 글자, value: 마지막으로 나온 위치
+        last_index = {}         # key: 글자, value: 마지막으로 나온 위치
         m = len(s)
-        for right in range(m):
-            if s[right] in store:
-                left = max(left, store[s[right]] + 1)
-            store[s[right]] = right     # left 계산 뒤에 갱신해야 이전 위치를 읽음
-            max_length = max(max_length, right - left + 1)
+        for i in range(m):
+            char = s[i]
+            if char in last_index:
+                left = max(left, last_index[char] + 1)
+            last_index[char] = i        # left 계산 뒤에 갱신해야 이전 위치를 읽음
+            max_length = max(max_length, i - left + 1)
         return max_length
 
 
-# 중요! 공백 신경쓰기
 # 풀이1) DP - dp[i] = s[i]로 끝나는, 중복 없는 가장 긴 부분 문자열 길이
 # dp[i]는 아래 두 값 중 min 값을 택
 #   dp[i-1]+1: i-1로 끝나는 구간에 s[i]를 이어붙인 길이
