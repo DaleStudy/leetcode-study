@@ -13,11 +13,12 @@
 const setZeroes = (matrix: number[][]): void => {
   const m = matrix.length,
     n = matrix[0].length
-  let isFirstCol = false
+
+  const hasFirstRowZero = matrix[0].some((item) => item === 0)
+  const hasFirstColZero = matrix.some((row) => row[0] === 0)
 
   // 우선은 O(m x n)으로 전체 배열을 순회를 돌며, firstCol 여부를 판정하고, (i,j) 기준으로 (i,0), (0,j) 좌표를 0으로 초기화시켜줌.
   for (let i = 0; i < m; i++) {
-    if (matrix[i][0] === 0) isFirstCol = true
     for (let j = 1; j < n; j++) {
       if (matrix[i][j] === 0) {
         matrix[i][0] = 0
@@ -35,15 +36,13 @@ const setZeroes = (matrix: number[][]): void => {
     }
   }
 
-  // (0,0) 좌표가 0일 경우 (0,j) 좌표를 전부 0으로 초기화함. 해당하지 않는 경우에는 패스.
-  if (matrix[0][0] === 0) {
+  if (hasFirstRowZero) {
     for (let j = 0; j < n; j++) {
       matrix[0][j] = 0
     }
   }
 
-  // 첫 열에 해당할 경우, [i][0]에 해당하는 값을 전부 0으로 초기화함. 해당하지 않는 경우에는 패스.
-  if (isFirstCol) {
+  if (hasFirstColZero) {
     for (let i = 0; i < m; i++) {
       matrix[i][0] = 0
     }
