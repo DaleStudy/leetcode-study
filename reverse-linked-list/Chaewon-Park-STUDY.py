@@ -15,8 +15,7 @@ class Solution:
         while node:
             nxt = node.next
             node.next = prev
-            prev = node
-            node = nxt
+            prev, node = node , nxt
         return prev
 
 
