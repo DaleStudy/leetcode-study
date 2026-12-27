@@ -1,17 +1,15 @@
-
-# 풀이4) 인라인 - add_land, expand_island를 없애고 while 안에 직접 작성해 흐름을 한눈에
-# 바깥 for문의 i와 겹치지 않게 방향 변수는 d 사용
+# 풀이4) 인라인 - add_land, expand_island를 없애고 while 안에 직접 작성해 흐름을 한눈에 파악하기 용이하도록 수정
+# 방향은 튜플로 묶어 순회, 범위·육지 검사는 can_visit 함수로 통합
 # Time: O(m * n), Space: O(m * n) - 최악의 경우 stack
 class Solution:
     def numIslands(self, grid: List[List[str]]) -> int:
         stack = []
         m, n = len(grid), len(grid[0])
 
-        def in_range(x, y):
-            return 0 <= x < m and 0 <= y < n
+        def can_visit(x, y): # 범위 검사 먼저
+            return 0 <= x < m and 0 <= y < n and grid[x][y] == "1"
         num = 0
 
-        dxs, dys = [1, 0, -1, 0], [0, 1, 0, -1]
         for i in range(m):
             for j in range(n):
                 if grid[i][j] == "1":
@@ -20,21 +18,13 @@ class Solution:
                     stack.append((i, j))
                     while stack:
                         x, y = stack.pop()
-                        for d in range(4):
-                            nx, ny = x + dxs[d], y + dys[d]
-                            if not in_range(nx, ny):
-                                continue
-                            if grid[nx][ny] != "1":
+                        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                            nx, ny = x + dx, y + dy
+                            if not can_visit(nx, ny):
                                 continue
                             grid[nx][ny] = "X"
                             stack.append((nx, ny))
         return num
-
-
-
-
-
-
 
 
 # 풀이3) 리팩터링 - Replace Nested Conditional with Guard Clauses
@@ -44,15 +34,15 @@ class Solution:
 #     def numIslands(self, grid: List[List[str]]) -> int:
 #         stack = []
 #         m, n = len(grid), len(grid[0])
-
+#
 #         def in_range(x, y):
 #             return 0 <= x < m and 0 <= y < n
 #         num = 0
-
+#
 #         def add_land(x, y):
 #             grid[x][y] = "X"
 #             stack.append((x, y))
-
+#
 #         def expand_island(x, y):
 #             for i in range(4):
 #                 nx, ny = x + dxs[i], y + dys[i]
@@ -61,7 +51,7 @@ class Solution:
 #                 if grid[nx][ny] != "1":
 #                     continue
 #                 add_land(nx, ny)
-
+#
 #         dxs, dys = [1, 0, -1, 0], [0, 1, 0, -1]
 #         for i in range(m):
 #             for j in range(n):
