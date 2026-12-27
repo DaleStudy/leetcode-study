@@ -1,3 +1,15 @@
+# 풀이3) 같은 것을 포함하는 순열
+#아래로 m-1번, 오른쪽으로 n-1번, 총 m+n-2번 이동 중 아래로 갈 m-1번을 고르는 경우의 수
+# Time: O(m + n), Space: O(1)
+# import math
+#
+#
+# class Solution:
+#     def uniquePaths(self, m: int, n: int) -> int:
+#         return math.factorial((m - 1) + (n - 1)) // (math.factorial(m - 1) * math.factorial(n - 1))
+
+
+
 # 풀이2) 2차원 배열에서 1차원 배열로 줄여 공간복잡도 감소
 # 매 행마다 새로운 path배열로 갱신
 # path[j]는 윗줄 값, path[j-1]은 이번 줄에서 방금 갱신한 왼쪽 값
@@ -24,4 +36,3 @@ class Solution:
 #             for j in range(1, n):
 #                 path[i][j] = path[i - 1][j] + path[i][j - 1]
 #         return path[m - 1][n - 1]
-
