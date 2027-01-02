@@ -7,7 +7,7 @@
 - 문자열을 변환하여, 각 문자를 중심으로 좌우로 확장하면서, 좌우 문자가 동일한 경우에만 확장을 계속 진행하고, 좌우 문자가 다르면 확장을 종료함. 이때, 홀수 길이와 짝수 길이의 팰린드롬을 모두 고려하여 최대 길이를 갱신함. 최종적으로 각 중심에서의 팰린드롬 반지름 정보를 이용하여 팰린드롬의 개수를 계산함.
 - 회문 길이가 짝수/홀수인 경우 모두 상관없이 # 문자를 이용하여 문자열을 변환함으로써, 모든 회문 길이를 홀수로 만들어 처리함.
 */
-const manacherArr = (s: string): number[] => {
+const manacher = (s: string): number[] => {
   const encodeString = "#" + s.split("").join("#") + "#"
   const len = encodeString.length
   const p: number[] = new Array(len).fill(0)
@@ -35,7 +35,7 @@ const manacherArr = (s: string): number[] => {
 }
 
 function countSubstrings(s: string): number {
-  const p = manacherArr(s)
+  const p = manacher(s)
   let result = 0
 
   for (const i of p) {
